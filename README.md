@@ -1,6 +1,6 @@
 # VentiLab
 
-**Live workbench:** [https://aariv.me/ventilab/](https://aariv.me/ventilab/)
+**Live workbench:** [https://aariv.xyz/ventilab/](https://aariv.xyz/ventilab/)
 
 **Classroom Clean-Air and Airborne Risk Physics Workbench**
 
