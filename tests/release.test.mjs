@@ -14,7 +14,7 @@ const shellBlock = sw.match(/const SHELL = \[([\s\S]*?)\]/)[1];
 const shellEntries = [...shellBlock.matchAll(/'([^']+)'/g)].map(match => match[1]);
 
 test('citable metadata includes canonical, OpenGraph and educational JSON-LD', () => {
-  assert.ok(index.includes('<link rel="canonical" href="https://aariv.me/ventilab/">'));
+  assert.ok(index.includes('<link rel="canonical" href="https://aariv.xyz/ventilab/">'));
   assert.ok(index.includes('property="og:url" content="https://aariv.xyz/ventilab/"'));
   assert.ok(index.includes('property="og:image" content="https://aariv.xyz/ventilab/og-image.png"'));
   assert.ok(index.includes('name="twitter:card" content="summary_large_image"'));
