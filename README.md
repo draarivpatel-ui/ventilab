@@ -226,6 +226,10 @@ decisions.
 | `tests/release.test.mjs` | 7 metadata, PWA shell, asset, quick-start and text-hygiene tests |
 | `video/narration.txt`, `video/steps.json` | Demo script and choreography |
 
+## AI assistance
+
+AI coding tools wrote most of the code and tests.
+
 ## License
 
 MIT. See `LICENSE`.
