@@ -86,3 +86,8 @@ test('UI source and shell copy use no em or en dashes', () => {
     assert.ok(!text.includes('\u2014') && !text.includes('\u2013'), `${file} contains an em or en dash`);
   }
 });
+
+test('footer carries the honest AI disclosure and no false track attribution', () => {
+  assert.ok(index.includes('AI coding tools wrote most of the code and tests.'), 'index.html must include the honest AI coding disclosure');
+  assert.ok(!index.includes('Built for the UNICEF Clean Air'), 'index.html must not claim the UNICEF Clean Air track');
+});

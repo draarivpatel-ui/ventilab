@@ -5,8 +5,10 @@
 **Classroom Clean-Air and Airborne Risk Physics Workbench**
 
 An offline, zero-dependency browser workbench for exploring how ventilation,
-filtration and occupancy change classroom air. Built for the UNICEF Clean Air /
-Climate Action track at unihacks (ages 13-18).
+filtration and occupancy change classroom air. Built November 18-24, 2026 for
+CSC Winter Sparkathon, where it received an Honorable Mention on Dec 7, 2026.
+Also entered in unihacks (Nov 15, 2026 - Jan 25, 2027) as existing work,
+disclosed as such.
 
 Everything runs locally: no build step, no packages, no network calls, no fonts
 or scripts from external hosts. Open `index.html` through any static file
@@ -119,7 +121,7 @@ classroom:
 
 | Check | Observed |
 |---|---|
-| Tests | **475 passed, 0 failed** |
+| Tests | **476 passed, 0 failed** |
 | CO2 RK4 vs closed form RMSE | **2.38e-8 %** (5.09e-7 ppm), target < 0.05 % |
 | PM2.5 RMSE vs closed form | **4.80e-10 ug/m3** |
 | Integrated quanta RMSE | **1.01e-12** |
@@ -223,7 +225,7 @@ decisions.
 | `tests/wave-d.test.mjs` | 88 comparator and school-day tests |
 | `tests/wave-e.test.mjs` | 199 SHA-256, brief, bookmark codec, self-test and integration tests |
 | `tests/plan.test.mjs` | 25 shared-air plan and physics-explainer tests |
-| `tests/release.test.mjs` | 7 metadata, PWA shell, asset, quick-start and text-hygiene tests |
+| `tests/release.test.mjs` | 8 metadata, PWA shell, asset, quick-start and text-hygiene tests |
 | `video/narration.txt`, `video/steps.json` | Demo script and choreography |
 
 ## AI assistance

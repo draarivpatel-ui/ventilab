@@ -1,6 +1,6 @@
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `ventilab-shell:${SCOPE.pathname}:`;
-const VERSION = `${PREFIX}v1`;
+const VERSION = `${PREFIX}v2`;
 const SHELL = [
   'index.html',
   'styles.css',
