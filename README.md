@@ -1,5 +1,13 @@
 # VentiLab
 
+One student is sick. How much of the class catches it, and what does an $85 fan box change?
+
+One student comes to class sick. How many classmates could catch it by the end of the day?
+
+Try it. Open https://aariv.xyz/ventilab/ and press Observe the spike. It loads a winter classroom with the windows shut, and the model says about 46 of every 100. Now move Corsi-Rosenthal boxes from 0 to 1. That is a fan with filters taped around it, about $85. The number drops to about 20.
+
+These are example classrooms in a simplified teaching model. Nobody measured a real school, and it cannot tell you if a real room is safe.
+
 **Live workbench:** [https://aariv.xyz/ventilab/](https://aariv.xyz/ventilab/)
 
 **Classroom Clean-Air and Airborne Risk Physics Workbench**
@@ -230,7 +238,7 @@ decisions.
 
 ## AI assistance
 
-AI coding tools wrote most of the code and tests.
+AI coding tools wrote most of the code and tests. The video was recorded with earlier versions, so some numbers in it are older. The app and this page have the current ones.
 
 ## License
 
