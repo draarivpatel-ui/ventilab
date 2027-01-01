@@ -1,14 +1,17 @@
 # VentiLab
 
-One student is sick. How much of the class catches it, and what does an $85 fan box change?
+Open the windows, or build an $85 fan box? For a sick classroom, it depends on the air outside.
 
 One student comes to class sick. How many classmates could catch it by the end of the day?
 
 Try it. Open https://aariv.xyz/ventilab/ and press Observe the spike. It loads a winter classroom with the windows shut, and the model says about 46 of every 100. Now move Corsi-Rosenthal boxes from 0 to 1. That is a fan with filters taped around it, about $85. The number drops to about 20.
 
+Now try the free way. Put the boxes back to 0, choose Cross and open the windows to 30%. About 7 of 100. But load the wildfire smoke day and the same windows make the indoor smoke worse, 176 instead of 150, while one fan box cuts it to 72. The right answer depends on the air outside.
+
 These are example classrooms in a simplified teaching model. Nobody measured a real school, and it cannot tell you if a real room is safe.
 
 **Live workbench:** [https://aariv.xyz/ventilab/](https://aariv.xyz/ventilab/)
+**Demo video:** [https://youtu.be/iy20lFji2es](https://youtu.be/iy20lFji2es)
 
 **Classroom Clean-Air and Airborne Risk Physics Workbench**
 
@@ -198,7 +201,7 @@ headless Chrome against the rebuilt UI at 1920x1080 and again at 1440x900:
   keep 11px vertical separation with leader ticks when detached, and no
   caption clips or overlaps.
 
-The narration in `video/narration.txt` is 300 words.
+The narration in `video/narration.txt` is 300 words. Both `video/narration.txt` and `video/steps.json` belong to the first film rather than the current demo video.
 
 ## Model scope
 
@@ -238,7 +241,7 @@ decisions.
 
 ## AI assistance
 
-AI coding tools wrote most of the code and tests. The video was recorded with earlier versions, so some numbers in it are older. The app and this page have the current ones.
+AI coding tools wrote most of the code and tests. The video narration uses a synthesized voice.
 
 ## License
 
