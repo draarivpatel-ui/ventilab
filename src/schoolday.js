@@ -249,13 +249,13 @@ export function schoolDaySvg(report, { width = 1000, height = 380 } = {}) {
   for (let i = 0; i <= 4; i += 1) {
     const y = m.t + (ph * i) / 4;
     parts.push(`<line x1="${m.l}" y1="${y.toFixed(1)}" x2="${m.l + pw}" y2="${y.toFixed(1)}" stroke="${SVG_COLORS.grid}"/>`);
-    parts.push(`<text x="${m.l - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="${SVG_COLORS.ink3}">${Math.round(maxCO2 * (1 - i / 4))}</text>`);
+    parts.push(`<text x="${m.l - 8}" y="${(y + 2).toFixed(1)}" text-anchor="end" font-size="10" fill="${SVG_COLORS.ink3}">${Math.round(maxCO2 * (1 - i / 4))}</text>`);
     const aer = maxAer * (1 - i / 4);
     parts.push(`<text x="${m.l + pw + 8}" y="${(y + 3).toFixed(1)}" text-anchor="start" font-size="10" fill="${SVG_COLORS.aerAfter}">${aer >= 0.01 ? aer.toFixed(3) : aer.toExponential(1)}</text>`);
   }
   for (let t = 0; t <= report.minutes; t += 60) {
     parts.push(`<line x1="${x(t).toFixed(1)}" y1="${m.t}" x2="${x(t).toFixed(1)}" y2="${m.t + ph}" stroke="${SVG_COLORS.grid}"/>`);
-    parts.push(`<text x="${x(t).toFixed(1)}" y="${m.t + ph + 16}" text-anchor="middle" font-size="10" fill="${SVG_COLORS.ink3}">${escapeHtml(schoolDayClock(t))}</text>`);
+    parts.push(`<text x="${x(t).toFixed(1)}" y="${m.t + ph + 18}" text-anchor="middle" font-size="10" fill="${SVG_COLORS.ink3}">${escapeHtml(schoolDayClock(t))}</text>`);
   }
 
   // Threshold exceedance bands along the top of the plot.

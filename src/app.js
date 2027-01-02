@@ -376,6 +376,13 @@ function renderCharts() {
     ecaACH: evaluated.metrics.ecaACH,
   });
   V.drawTrend($('trendCanvas'), evaluated.run, hoverIndex, evaluated.baseline, evaluated.params.schedule);
+  const lastCo2 = evaluated.run.co2[evaluated.run.co2.length - 1];
+  const lastPm = evaluated.run.pm[evaluated.run.pm.length - 1];
+  const lastRisk = evaluated.run.risk[evaluated.run.risk.length - 1];
+  $('trendSummary').innerHTML =
+    `<span class="trend-summary-item"><i class="swatch swatch-co2" aria-hidden="true"></i>CO2 <strong>${Math.round(lastCo2)} ppm</strong></span>` +
+    `<span class="trend-summary-item"><i class="swatch swatch-particle" aria-hidden="true"></i>PM2.5 <strong>${lastPm.toFixed(1)} ug/m3</strong></span>` +
+    `<span class="trend-summary-item"><i class="swatch swatch-risk" aria-hidden="true"></i>Risk <strong>${lastRisk.toFixed(1)}%</strong></span>`;
   renderPareto();
 }
 
@@ -420,22 +427,22 @@ function verdictChip(v) {
 
 function renderRetrofit() {
   const rows = [...comparison.rows, ...(comparison.best ? [comparison.best] : [])];
-  const fmtMin = (v) => (Number.isFinite(v) ? fmt(v) : 'no decay');
-  const fmtSs = (v) => (Number.isFinite(v) ? fmt(v) : 'no steady state');
+  const fmtMin = (v) => (Number.isFinite(v) ? `${fmt(v)} min` : 'no decay');
+  const fmtSs = (v) => (Number.isFinite(v) ? `${fmt(v)} ppm` : 'no steady state');
   const fmtPer = (v) => (Number.isFinite(v) ? `${fmt(v, 1)}%` : v > 0 ? 'free gain' : 'n/a');
   const body = rows.map((row) => {
     const active = state.retrofitId === row.id || (row.id === 'best-under-budget' && state.retrofitId === 'best-under-budget');
     return `<tr data-id="${E.escapeHtml(row.id)}"${row.isBaseline ? ' class="is-baseline"' : ''}${active ? ' class="is-active"' : ''}>
       <td><span class="retrofit-scenario">${E.escapeHtml(row.name)}</span><span class="retrofit-note">${E.escapeHtml(row.note)}</span></td>
-      <td>${fmt(row.ecaACH, 1)}</td>
-      <td>${fmtSs(row.steadyStateCo2)}</td>
-      <td>${fmt(row.co2Peak)}</td>
-      <td>${fmt(row.riskReduction, 1)}%</td>
-      <td>${fmtMin(row.pmClearance90Min)}</td>
-      <td>${verdictChip(row.verdict)}</td>
-      <td>$${fmt(row.annualCost)}</td>
-      <td>${fmtPer(row.riskPer100)}</td>
-      <td><span class="retrofit-actions">
+      <td data-label="eACH">${fmt(row.ecaACH, 1)}</td>
+      <td data-label="Steady CO2">${fmtSs(row.steadyStateCo2)}</td>
+      <td data-label="Peak CO2">${fmt(row.co2Peak)} ppm</td>
+      <td data-label="Risk cut">${fmt(row.riskReduction, 1)}%</td>
+      <td data-label="PM 90% clear">${fmtMin(row.pmClearance90Min)}</td>
+      <td data-label="Verdict">${verdictChip(row.verdict)}</td>
+      <td data-label="USD/yr">$${fmt(row.annualCost)}</td>
+      <td data-label="Risk cut per $100">${fmtPer(row.riskPer100)}</td>
+      <td class="retrofit-actions-cell"><span class="retrofit-actions">
         <button type="button" class="mini-btn" data-apply="${E.escapeHtml(row.id)}"${row.id === 'custom' ? ' disabled' : ''}>Apply</button>
         <button type="button" class="mini-btn${active ? ' is-active' : ''}" data-day="${E.escapeHtml(row.id)}">Day chart</button>
       </span></td>

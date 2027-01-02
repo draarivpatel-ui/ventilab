@@ -287,7 +287,7 @@ export function drawTrend(canvas, run, hoverIndex, baseline, schedule) {
   const co2 = css('--series-1', '#2a78d6');
   const particle = css('--series-2', '#eb6834');
   const risk = css('--series-3', '#1baf7a');
-  const m = { l: 52, r: 54, t: 22, b: 34 };
+  const m = { l: 52, r: 54, t: 28, b: 34 };
   const pw = Math.max(10, width - m.l - m.r);
   const ph = Math.max(10, height - m.t - m.b);
   const maxTime = run.times[run.times.length - 1] || 360;
@@ -333,14 +333,15 @@ export function drawTrend(canvas, run, hoverIndex, baseline, schedule) {
   }
 
   // Reference guides: CO2 monitoring levels on the left axis, PM2.5 on the right.
+  const narrow = width < 560;
   const co2Guides = [
-    { v: 800, text: `CO2 guide 800`, color: css('--good', '#0ca30c') },
-    { v: 1000, text: `CO2 check 1000`, color: css('--warning', '#fab219') },
-    { v: 1500, text: `CO2 poor 1500`, color: css('--critical', '#d03b3b') },
+    { v: 800, text: narrow ? '800' : 'CO2 guide 800', color: css('--good', '#0ca30c') },
+    { v: 1000, text: narrow ? '1000' : 'CO2 check 1000', color: css('--warning', '#fab219') },
+    { v: 1500, text: narrow ? '1500' : 'CO2 poor 1500', color: css('--critical', '#d03b3b') },
   ];
   const pmGuides = [
-    { v: 15, text: 'WHO 24h PM2.5 15', color: '#8a6500', dash: [3, 4] },
-    { v: 35, text: 'EPA 24h PM2.5 35', color: css('--serious', '#ec835a'), dash: [8, 3] },
+    { v: 15, text: narrow ? 'PM 15' : 'WHO 24h PM2.5 15', color: '#8a6500', dash: [3, 4] },
+    { v: 35, text: narrow ? 'PM 35' : 'EPA 24h PM2.5 35', color: css('--serious', '#ec835a'), dash: [8, 3] },
   ];
   // Captions sit just above their guide line near one edge. On dense charts
   // the lines bunch together, so captions are laid out in screen order with
@@ -355,12 +356,12 @@ export function drawTrend(canvas, run, hoverIndex, baseline, schedule) {
       .map((g) => ({ ...g, ly: yOf(g.v) - 8 }))
       .sort((a, b) => a.ly - b.ly);
     for (let i = 1; i < placed.length; i += 1) {
-      if (placed[i].ly - placed[i - 1].ly < 11) placed[i].ly = placed[i - 1].ly + 11;
+      if (placed[i].ly - placed[i - 1].ly < 14) placed[i].ly = placed[i - 1].ly + 14;
     }
     if (placed.length) {
-      const overflow = placed[placed.length - 1].ly - (m.t + ph - 7);
+      const overflow = placed[placed.length - 1].ly - (m.t + ph - 8);
       if (overflow > 0) {
-        const lift = Math.min(overflow, placed[0].ly - (m.t + 6));
+        const lift = Math.min(overflow, placed[0].ly - (m.t + 8));
         for (const g of placed) g.ly -= lift;
       }
     }
@@ -370,8 +371,8 @@ export function drawTrend(canvas, run, hoverIndex, baseline, schedule) {
       guideLabelY.push(g.ly);
     }
   };
-  stackGuides(co2Guides, yCO2, maxCO2, m.l + pw - 12, 'right');
-  stackGuides(pmGuides, yPM, maxPM, m.l + 4, 'left');
+  stackGuides(co2Guides, yCO2, maxCO2, m.l + pw - 16, 'right');
+  stackGuides(pmGuides, yPM, maxPM, m.l + 6, 'left');
 
   // Ghost trace: the same classroom with closed windows and no retrofit.
   if (baseline) {
@@ -394,7 +395,6 @@ export function drawTrend(canvas, run, hoverIndex, baseline, schedule) {
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
     }
-    label(ctx, 'dashed: closed-window baseline', m.l + pw - 4, m.t + 10, ink3, 'right', 10, '650');
   }
 
   const series = [
@@ -416,14 +416,22 @@ export function drawTrend(canvas, run, hoverIndex, baseline, schedule) {
     ctx.stroke();
   }
 
-  for (const c of guideCaptions) label(ctx, c.text, c.x, c.y, c.color, c.align, 10, '650');
+  for (const c of guideCaptions) {
+    ctx.save();
+    ctx.font = '650 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const tw = ctx.measureText(c.text).width;
+    const padX = 3;
+    const bx = c.align === 'right' ? c.x - tw - padX : c.x - padX;
+    ctx.fillStyle = surface;
+    ctx.globalAlpha = 0.88;
+    ctx.fillRect(bx, c.y - 6, tw + padX * 2, 12);
+    ctx.restore();
+    label(ctx, c.text, c.x, c.y, c.color, c.align, 10, '650');
+  }
 
-  // Direct labels at the final point, never a number on every point. Each
-  // label is nudged vertically until it clears guide captions, the baseline
-  // caption and labels already placed at the same right edge.
-  const last = series.length - 1;
-  const reservedY = [...guideLabelY, m.t + 10];
-  series.forEach((s, i) => {
+  // End-point markers on the curves; live end values are rendered in the
+  // horizontal summary row underneath the chart so they never collide.
+  series.forEach((s) => {
     const v = s.data[s.data.length - 1];
     const py = s.y(v);
     ctx.fillStyle = surface;
@@ -433,30 +441,6 @@ export function drawTrend(canvas, run, hoverIndex, baseline, schedule) {
     ctx.arc(x(maxTime), py, 4, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    const text = i === 0 ? `${Math.round(v)} ppm` : i === 1 ? `${v.toFixed(1)} ug` : `${v.toFixed(1)}%`;
-    const preferred = i === last ? py + 13 : py - 13;
-    let ly = null;
-    let spare = null;
-    let spareGap = -1;
-    for (let c = Math.ceil(m.t + 7); c <= Math.floor(m.t + ph - 7); c += 1) {
-      let gap = Infinity;
-      for (const r of reservedY) gap = Math.min(gap, Math.abs(c - r));
-      if (gap > spareGap) { spareGap = gap; spare = c; }
-      if (gap >= 11 && (ly === null || Math.abs(c - preferred) < Math.abs(ly - preferred))) ly = c;
-    }
-    if (ly === null) ly = spare;
-    if (Math.abs(ly - py) > 18) {
-      ctx.strokeStyle = s.color;
-      ctx.globalAlpha = 0.45;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(x(maxTime) - 5, py);
-      ctx.lineTo(x(maxTime) - 11, ly);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
-    label(ctx, text, x(maxTime) - 8, ly, s.color, 'right', 10, '700');
-    reservedY.push(ly);
   });
 
   if (hoverIndex !== null && hoverIndex >= 0 && hoverIndex < run.times.length) {
@@ -474,9 +458,9 @@ export function drawTrend(canvas, run, hoverIndex, baseline, schedule) {
     });
     label(ctx, `${Math.round(run.times[hoverIndex])} min`, hx, m.t + 8, ink, hx > width - 90 ? 'right' : 'left', 10, '700');
   }
-  label(ctx, 'ppm', m.l - 9, m.t - 10, co2, 'right', 10, '700');
-  label(ctx, 'ug/m3', m.l + pw + 9, m.t - 10, particle, 'left', 10, '700');
-  label(ctx, 'risk %', m.l + pw / 2, m.t - 10, risk, 'center', 10, '700');
+  label(ctx, 'ppm', m.l - 9, m.t - 15, co2, 'right', 10, '700');
+  label(ctx, 'ug/m3', m.l + pw + 9, m.t - 15, particle, 'left', 10, '700');
+  label(ctx, 'risk %', m.l + pw / 2, m.t - 15, risk, 'center', 10, '700');
   ctx.strokeStyle = ink3;
   ctx.beginPath();
   ctx.moveTo(m.l, m.t + ph);

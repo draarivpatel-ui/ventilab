@@ -283,12 +283,34 @@ thead th { background: var(--surface-soft); position: sticky; top: 0; color: var
 .footer p { margin: 0; max-width: 620px; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 30; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 9px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
 
+.trend-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.trend-summary-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.trend-summary-item strong { color: var(--ink); font-weight: 750; }
+
 /* Retrofit comparator */
 .retrofit-wrap { margin-top: 0; max-height: none; }
-.retrofit-table { min-width: 880px; }
-.retrofit-table th { font-size: 12px; white-space: nowrap; }
-.retrofit-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.retrofit-table td:first-child { white-space: normal; min-width: 170px; }
+.retrofit-table { width: 100%; }
+.retrofit-table th { font-size: 12px; white-space: normal; }
+.retrofit-table td { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; padding: 8px 6px; }
+.retrofit-table td:first-child { white-space: normal; min-width: 140px; }
 .retrofit-scenario { font-weight: 750; display: block; }
 .retrofit-note { font-size: 12px; color: var(--ink-3); font-weight: 500; display: block; max-width: 220px; }
 .retrofit-table tr.is-baseline td { background: #f4f7f5; }
@@ -383,6 +405,56 @@ thead th { background: var(--surface-soft); position: sticky; top: 0; color: var
   body.print-plan .plan-panel .chart-actions,
   body.print-plan .plan-progress,
   body.print-plan .plan-text-block { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .retrofit-wrap { overflow: visible; border: 0; }
+  .retrofit-table { min-width: 0; width: 100%; border-collapse: separate; border-spacing: 0; }
+  .retrofit-table thead { display: none; }
+  .retrofit-table tbody { display: grid; gap: 10px; }
+  .retrofit-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .retrofit-table tr.is-baseline { background: #f4f7f5; }
+  .retrofit-table tr.is-active { background: var(--accent-wash); border-color: var(--accent); }
+  .retrofit-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    min-width: 0;
+    font-size: 13px;
+    background: transparent !important;
+  }
+  .retrofit-table td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .retrofit-table td:first-child,
+  .retrofit-table td.retrofit-actions-cell {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .retrofit-table td:first-child::before,
+  .retrofit-table td.retrofit-actions-cell::before {
+    display: none;
+  }
+  .retrofit-note { max-width: none; }
+  .retrofit-actions { width: 100%; flex-wrap: wrap; padding-top: 4px; }
+  .verdict-chip { white-space: normal; max-width: 100%; border-radius: 10px; line-height: 1.25; }
+  .physics-row-head { flex-wrap: wrap; }
+  .physics-result { white-space: normal; overflow-wrap: anywhere; }
 }
 
 @media (forced-colors: active) {
